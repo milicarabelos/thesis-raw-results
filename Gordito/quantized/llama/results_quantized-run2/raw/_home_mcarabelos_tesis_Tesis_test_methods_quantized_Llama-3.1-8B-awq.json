@@ -293,24 +293,6 @@
     "openbookqa",
     "sqac"
   ],
-  "perf": {
-    "model": "/home/mcarabelos/tesis/Tesis/test_methods/quantized/Llama-3.1-8B-awq",
-    "load_time_s": 9.800088355084881,
-    "load_mem_gb": 5.334589004516602,
-    "load_peak_mem_gb": 5.36791467666626,
-    "load_peak_mem_device_gb": 5.46875,
-    "linear_impl": "gptqmodel.nn_modules.qlinear.marlin_awq.AwqMarlinLinear",
-    "backend": "cuda 12.9",
-    "device_name": "NVIDIA A30",
-    "perf_prompt_tokens": 512,
-    "perf_new_tokens": 128,
-    "ttft_ms": 99.81826017610729,
-    "prefill_tok_per_s": 4430.262342174908,
-    "decode_tok_per_s": 29.103240826037947,
-    "e2e_tok_per_s": 28.676446833731998,
-    "perf_peak_mem_alloc_gb": 5.469484329223633,
-    "perf_peak_mem_device_gb": 5.662232398986816
-  },
   "cfg": {
     "num_fewshot": 0,
     "batch_size": "8",
@@ -322,5 +304,23 @@
     "perf_prompt_tokens": 512,
     "perf_new_tokens": 128,
     "perf_repeats": 3
+  },
+  "perf": {
+    "model": "/home/mcarabelos/tesis/Tesis/test_methods/quantized/Llama-3.1-8B-awq",
+    "load_time_s": 9.233651435002685,
+    "load_mem_gb": 5.334589004516602,
+    "load_peak_mem_gb": 5.36791467666626,
+    "load_peak_mem_device_gb": 5.46875,
+    "linear_impl": "gptqmodel.nn_modules.qlinear.marlin_awq.AwqMarlinLinear",
+    "backend": "cuda 12.9",
+    "device_name": "NVIDIA A30",
+    "perf_prompt_tokens": 512,
+    "perf_new_tokens": 128,
+    "ttft_ms": 99.57237099297345,
+    "prefill_tok_per_s": 5053.786997775461,
+    "decode_tok_per_s": 33.88079516627752,
+    "e2e_tok_per_s": 33.26395893906981,
+    "perf_peak_mem_alloc_gb": 5.469484329223633,
+    "perf_peak_mem_device_gb": 5.662232398986816
   }
 }
