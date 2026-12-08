@@ -30,7 +30,7 @@ Estado actual:
 | máquina | backends en cada corrida | env conda |
 |---|---|---|
 | Atom | `torch_awq/` (lo que eligió `auto`), `gemm_triton/`, `exllama_v2/` | `rocm72`, `rocm72`, `awqkern` |
-| Gordito | `marlin/` (lo que eligió `auto`) | — |
+| Gordito | `marlin/` (lo que eligió `auto`), `exllama_v2/`, `gemm/` | `benchmarks` (marlin: —) |
 
 ## Reglas
 
