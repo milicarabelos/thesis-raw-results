@@ -24,10 +24,10 @@ Este README explica cómo agregar resultados nuevos sin romper la estructura ni 
           resultados_*.xlsx        Excel que generó run_eval.py para ese backend (si existe)
           run_*.log                log de esa corrida (si existe)
   finetuned/                       QLoRA (benchmarks/run_finetuned.sh), bf16, sin repetir corridas
-    <modelo>/
+    <modelo>/                      llama, qwen
       results_finetuned/
         raw/                       baseline: el mismo modelo en NF4 sin adapter (nombre original)
-        resultados_*.xlsx, logs/   del baseline
+        resultados_*.xlsx, logs/   del baseline (logs/ también tiene train_qlora_*.log si existe)
         <tarea>-s<seed>/           un adapter (boolq-s0, wic-s0, openbookqa-s0)
           raw/<Modelo>-qlora.json  evaluación con el adapter (renombrado, contenido sin tocar)
           resultados_*.xlsx, logs/ Excel y logs de su evaluación
@@ -35,7 +35,24 @@ Este README explica cómo agregar resultados nuevos sin romper la estructura ni 
                                    train.log si existe
 ```
 
-`finetuned/` todavía no lo lee `plots/thesis_data.py`.
+### finetuned/
+
+- Origen: `benchmarks/results_finetuned-<Modelo>-{baseline,<tarea>-s<seed>}/` (raw/, Excel, logs/) y
+  `finetune/adapters/<Modelo>-<tarea>-s<seed>/{train_meta.json,loss.png}` (`loss.png` con `finetune/plot_loss.py`).
+- Tareas evaluadas: boolq, wic, openbookqa, sqac, mmlu (sqac y mmlu no se entrenan: miden olvido).
+- QLoRA: base NF4 + double quant, LoRA r=64 alpha=16, `adamw_torch`, 3 épocas, seed 0.
+- Se evalúa en bf16, no fp16 como `quantized/`: comparar los adapters contra el baseline de esta carpeta.
+- `[ERROR]` en el log de entrenamiento = segfault de HAMI al cerrar, después de guardar; el adapter está bien.
+
+`finetuned/` todavía no lo lee `plots/thesis_data.py`. Cambios necesarios:
+
+1. `EXPERIMENT` fijo en `"quantized"`: también recorrer `finetuned` y agregar columna `experiment`.
+2. `SUFFIX_METHODS`: agregar `"qlora": "QLoRA"` (archivo `<Modelo>-qlora.json`). El baseline mantiene
+   el nombre original y cae en NF4.
+3. En `finetuned`, la subcarpeta `<tarea>-s<seed>` no es un backend: guardarla en columna `adapter`
+   (`none` para el baseline) y no chequearla contra `linear_impl`.
+4. Clave de duplicados: agregar `adapter` (si no, los 3 adapters chocan).
+5. `TASKS`: agregar mmlu.
 
 Estado actual:
 
