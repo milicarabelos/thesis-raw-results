@@ -23,7 +23,19 @@ Este README explica cómo agregar resultados nuevos sin romper la estructura ni 
           raw/                     AWQ y RTN de ese backend (2 JSON)
           resultados_*.xlsx        Excel que generó run_eval.py para ese backend (si existe)
           run_*.log                log de esa corrida (si existe)
+  finetuned/                       QLoRA (benchmarks/run_finetuned.sh), bf16, sin repetir corridas
+    <modelo>/
+      results_finetuned/
+        raw/                       baseline: el mismo modelo en NF4 sin adapter (nombre original)
+        resultados_*.xlsx, logs/   del baseline
+        <tarea>-s<seed>/           un adapter (boolq-s0, wic-s0, openbookqa-s0)
+          raw/<Modelo>-qlora.json  evaluación con el adapter (renombrado, contenido sin tocar)
+          resultados_*.xlsx, logs/ Excel y logs de su evaluación
+          train/                   train_meta.json (config, loss/eval history, tiempos), loss.png,
+                                   train.log si existe
 ```
+
+`finetuned/` todavía no lo lee `plots/thesis_data.py`.
 
 Estado actual:
 
